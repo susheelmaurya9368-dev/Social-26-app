@@ -1,0 +1,56 @@
+
+name: Social26 Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'untitled.zip'
+      - '.github/workflows/android.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Extract Social26
+        run: |
+          mkdir app
+          unzip -q untitled.zip -d app
+          cd app
+          npm install
+
+      - name: Setup Android
+        working-directory: app
+        run: |
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init Social26 com.social26.app --web-dir=dist
+          npm run build
+          npx cap add android
+          npx cap sync android
+
+      - name: Build APK
+        working-directory: app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Social26-APK
+          path: app/android/app/build/outputs/apk/debug/app-debug.apk
