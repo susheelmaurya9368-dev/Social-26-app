@@ -32,7 +32,7 @@ jobs:
           mkdir app
           unzip -q untitled.zip -d app
           cd app
-          npm install
+                    npm install --legacy-peer-deps
 
       - name: Setup Android
         working-directory: app
