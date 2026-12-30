@@ -37,7 +37,7 @@ jobs:
       - name: Setup Android
         working-directory: app
         run: |
-      npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
+                npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
           npx cap init Social26 com.social26.app --web-dir=dist
           npm run build
           npx cap add android
